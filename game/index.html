@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden Boot: Street Kings</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="wrap">
+  <header id="hud">
+    <div class="team blue"><span class="dot"></span>STREET KINGS</div>
+    <div id="score">0 – 0</div>
+    <div id="clock">1:30</div>
+    <div class="team red">IRON WOLVES<span class="dot"></span></div>
+  </header>
+  <div id="stage">
+    <canvas id="game" width="960" height="600"></canvas>
+    <div id="banner" class="hidden"></div>
+    <div id="subbanner" class="hidden"></div>
+    <div id="menu" class="overlay">
+      <h1>GOLDEN BOOT</h1>
+      <h2>STREET KINGS · 5-A-SIDE</h2>
+      <p class="tag">Ninety seconds. Five a side. One golden boot.<br>
+      Dribble, pass, charge your shot and bury it past the keeper.</p>
+      <div class="row">
+        <label>Difficulty
+          <select id="difficulty">
+            <option value="0">Amateur</option>
+            <option value="1" selected>Pro</option>
+            <option value="2">Legend</option>
+          </select>
+        </label>
+        <label>Match
+          <select id="matchlen">
+            <option value="60">60 seconds</option>
+            <option value="90" selected>90 seconds</option>
+            <option value="120">120 seconds</option>
+          </select>
+        </label>
+      </div>
+      <button id="startBtn">KICK OFF</button>
+      <p class="controls">
+        Move <b>WASD / Arrows</b> · Sprint <b>Shift</b> · Pass <b>J</b> or tap <b>Space</b><br>
+        Shoot: hold <b>K</b> or <b>Space</b>, aim with <b>↑ ↓</b>, release to fire<br>
+        Tackle <b>Space</b> when defending · Switch player <b>Q</b> · Pause <b>P</b> · Mute <b>M</b>
+      </p>
+      <p class="fine">Draw at full time? Golden goal decides it. Watch the demo behind this menu — the Wolves are warming up.</p>
+    </div>
+    <div id="fulltime" class="overlay hidden">
+      <h1 id="ftTitle">FULL TIME</h1>
+      <div id="ftScore">0 – 0</div>
+      <table id="ftStats"></table>
+      <button id="againBtn">PLAY AGAIN</button>
+      <button id="menuBtn" class="ghost">BACK TO MENU</button>
+    </div>
+    <div id="paused" class="overlay hidden">
+      <h1>PAUSED</h1>
+      <p class="tag">Catch your breath. The crowd is doing the wave.</p>
+      <button id="resumeBtn">RESUME</button>
+      <button id="quitBtn" class="ghost">QUIT TO MENU</button>
+    </div>
+  </div>
+  <footer id="ticker">
+    <span id="commentary">Welcome to the cage. Street Kings in blue, Iron Wolves in red.</span>
+    <span id="staminaWrap">STAMINA <span id="staminaBar"><span id="staminaFill"></span></span></span>
+  </footer>
+</main>
+<script src="game.js"></script>
+</body>
+</html>

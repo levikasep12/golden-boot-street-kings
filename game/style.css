@@ -1,0 +1,86 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #0b1410 radial-gradient(1200px 700px at 50% -10%, #1d3a28 0%, #0b1410 60%);
+  color: #f2f5f0;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+#wrap { width: min(1000px, 100%); }
+#hud {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: linear-gradient(180deg, #16241b, #101b13);
+  border: 1px solid #2b4634; border-bottom: none;
+  border-radius: 14px 14px 0 0; padding: 10px 18px;
+  font-weight: 800; letter-spacing: .06em;
+}
+.team { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.team.blue { color: #7db4ff; }
+.team.red { color: #ff8f7d; }
+.dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.blue .dot { background: #2f7bff; box-shadow: 0 0 8px #2f7bff; }
+.red .dot { background: #ff5a3c; box-shadow: 0 0 8px #ff5a3c; }
+#score { font-size: 30px; font-variant-numeric: tabular-nums; }
+#clock {
+  font-size: 20px; background: #0a0f0b; border: 1px solid #35543f;
+  padding: 3px 12px; border-radius: 999px; font-variant-numeric: tabular-nums; color: #ffe27a;
+}
+#stage { position: relative; border: 1px solid #2b4634; border-radius: 0 0 14px 14px; overflow: hidden; background: #1e5c33; }
+canvas { display: block; width: 100%; height: auto; }
+.overlay {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 12px; text-align: center;
+  background: radial-gradient(700px 420px at 50% 38%, rgba(6,14,8,.42), rgba(6,14,8,.86));
+  padding: 24px;
+}
+.hidden { display: none !important; }
+.overlay h1 {
+  font-size: clamp(34px, 6vw, 58px); letter-spacing: .08em; color: #ffe27a;
+  text-shadow: 0 3px 0 #8a6d1f, 0 10px 28px rgba(0,0,0,.55);
+}
+.overlay h2 { font-size: clamp(14px, 2.4vw, 20px); letter-spacing: .34em; color: #bfe3c8; }
+.tag { color: #e8f3e9; line-height: 1.5; max-width: 560px; }
+.row { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; }
+label { font-size: 13px; letter-spacing: .08em; color: #bfe3c8; display: flex; flex-direction: column; gap: 5px; text-align: left; }
+select {
+  background: #12241a; color: #fff; border: 1px solid #3f6b4d; border-radius: 8px;
+  padding: 7px 10px; font-size: 15px;
+}
+button {
+  background: linear-gradient(180deg, #ffd94d, #f5b921); color: #241a00; border: none;
+  font-weight: 900; letter-spacing: .12em; font-size: 17px; padding: 13px 34px;
+  border-radius: 999px; cursor: pointer; box-shadow: 0 6px 0 #9a7410, 0 12px 24px rgba(0,0,0,.4);
+}
+button:hover { filter: brightness(1.06); }
+button:active { transform: translateY(3px); box-shadow: 0 3px 0 #9a7410; }
+button.ghost { background: transparent; color: #d9ecd9; border: 1px solid #4a7a5a; box-shadow: none; font-size: 14px; padding: 10px 24px; }
+.controls { font-size: 13.5px; line-height: 1.7; color: #cfe6d2; }
+.controls b { color: #ffe27a; }
+.fine { font-size: 12.5px; color: #9db8a4; }
+#ftScore { font-size: 44px; font-weight: 900; }
+#ftStats { border-collapse: collapse; font-size: 15px; min-width: 320px; }
+#ftStats td, #ftStats th { padding: 5px 14px; border-bottom: 1px solid rgba(255,255,255,.14); }
+#ftStats th { color: #bfe3c8; font-weight: 600; letter-spacing: .06em; }
+#banner {
+  position: absolute; left: 50%; top: 34%; transform: translate(-50%, -50%);
+  font-size: clamp(40px, 8vw, 76px); font-weight: 900; letter-spacing: .06em;
+  color: #ffe27a; text-shadow: 0 4px 0 #8a6d1f, 0 14px 34px rgba(0,0,0,.6);
+  pointer-events: none; white-space: nowrap;
+}
+#subbanner {
+  position: absolute; left: 50%; top: 34%; transform: translate(-50%, 46px);
+  font-size: clamp(15px, 2.6vw, 22px); font-weight: 700; color: #fff;
+  text-shadow: 0 2px 10px rgba(0,0,0,.7); pointer-events: none; white-space: nowrap;
+}
+#ticker {
+  display: flex; justify-content: space-between; align-items: center; gap: 14px;
+  margin-top: 10px; background: #101b13; border: 1px solid #2b4634;
+  border-radius: 12px; padding: 9px 16px; font-size: 14px;
+}
+#commentary { color: #e8f3e9; }
+#staminaWrap { color: #bfe3c8; font-size: 12px; letter-spacing: .1em; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+#staminaBar { width: 130px; height: 10px; background: #0a0f0b; border: 1px solid #35543f; border-radius: 999px; overflow: hidden; display: inline-block; }
+#staminaFill { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #37d67a, #ffe27a); }
